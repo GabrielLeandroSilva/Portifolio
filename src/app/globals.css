@@ -3,6 +3,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
+  color-scheme: light;
   --bg: #e7e6e2;
   --surface: #f2f1ed;
   --ink: #1c1c1c;
@@ -13,6 +14,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   --bg: #1c1c1c;
   --surface: #262626;
   --ink: #f1f1ef;
@@ -45,18 +47,8 @@
   --text-display--letter-spacing: -0.02em;
 }
 
-.cover {
-  --bg: #1c1c1c;
-  --surface: #262626;
-  --ink: #f1f1ef;
-  --muted: #a3a49e;
-  --accent: #8fa68e;
-  --accent-ink: #1c1c1c;
-  background: #1c1c1c;
-  color: #f1f1ef;
-}
-
-.room-light {
+/* Tools room: sage light in light theme, deep olive in dark theme. */
+.room {
   --bg: #c9cdc3;
   --surface: #d7dbd2;
   --ink: #1c1c1c;
@@ -66,6 +58,16 @@
   --field: #ffffff;
   background: var(--bg);
   color: var(--ink);
+}
+
+.dark .room {
+  --bg: #222b22;
+  --surface: #2c372c;
+  --ink: #eef1ea;
+  --muted: #a9b3a3;
+  --accent: #9db59a;
+  --accent-ink: #1c1c1c;
+  --field: #c8c5ba;
 }
 
 .no-scrollbar {

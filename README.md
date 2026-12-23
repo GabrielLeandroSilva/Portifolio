@@ -6,7 +6,7 @@ Portfólio pessoal de Gabriel Leandro, desenvolvedor front-end e analista de sis
 
 ## Conceito
 
-A página funciona como uma sala escura: capa em carvão com tipografia grande (Imbue), projetos como peças iluminadas, uma pausa clara na seção de ferramentas e um fechamento com o nome em destaque no rodapé.
+A página funciona como duas salas: a sala base (capa, projetos, processo, contato e rodapé) e a pausa da seção de ferramentas. Cada sala tem paleta própria em tema claro e escuro — no escuro, a base é carvão e ferramentas fica em oliva profundo; no claro, a base fica em papel e ferramentas em verde-sálvia. O alternador do cabeçalho troca a página inteira de paleta, com tipografia grande (Imbue) e projetos como peças iluminadas.
 
 - **Capa** — apresentação, retrato, fatos e ação principal.
 - **Trabalho** — cinco projetos com composições alternadas, capturas reais, tipo, stack e links.

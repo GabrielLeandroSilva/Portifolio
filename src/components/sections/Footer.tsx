@@ -32,7 +32,7 @@ export default function Footer() {
   return (
     <footer
       ref={ref}
-      className="cover relative z-0 overflow-hidden px-6 pt-10 text-ink"
+      className="relative z-0 overflow-hidden px-6 pt-10 text-ink"
     >
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-10">
         <div className="flex flex-col gap-3 text-small md:flex-row md:items-baseline md:justify-between">

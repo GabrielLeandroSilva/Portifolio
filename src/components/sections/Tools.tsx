@@ -306,7 +306,7 @@ export default function Tools() {
   const reduce = useReducedMotion()
 
   return (
-    <section id="ferramentas" className="room-light px-6 py-24 md:py-40">
+    <section id="ferramentas" className="room px-6 py-24 md:py-40">
       <div className="mx-auto max-w-[1440px]">
         <div className="md:hidden">
           <MaskWords

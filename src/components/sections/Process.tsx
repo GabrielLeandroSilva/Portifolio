@@ -22,7 +22,7 @@ const steps = [
 
 export default function Process() {
   return (
-    <section id="processo" className="cover px-6 py-24 text-ink md:py-36">
+    <section id="processo" className="px-6 py-24 text-ink md:py-36">
       <div className="mx-auto max-w-[1440px]">
         <div className="grid grid-cols-12 gap-x-6 gap-y-12">
           <div className="col-span-12 md:col-span-5">

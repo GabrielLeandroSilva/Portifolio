@@ -45,7 +45,7 @@ export default function Hero() {
       ref={ref}
       id="top"
       aria-label="Apresentação"
-      className="cover flex min-h-svh flex-col overflow-hidden px-6"
+      className="flex min-h-svh flex-col overflow-hidden px-6"
     >
       <CoverNav />
 
