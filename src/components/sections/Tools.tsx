@@ -3,7 +3,7 @@
 import { ArrowUpRight } from "lucide-react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import Image from "next/image"
-import { useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import { projects } from "@/src/data/projects"
 import { EASE_OUT, SPRING_SOFT } from "@/src/lib/motion"
 import MaskWords from "../ui/MaskWords"
@@ -27,15 +27,9 @@ const toolData = tools.map((name) => {
   return { name, count: using.length, project: published }
 })
 
-type PlateProps = {
-  active: number
-  mobile?: boolean
-}
-
-function Plate({ active, mobile = false }: PlateProps) {
+function Plate({ active }: { active: number }) {
   const reduce = useReducedMotion()
   const project = toolData[active].project
-  const imageSizes = mobile ? "100vw" : "50vw"
 
   return (
     <div>
@@ -52,7 +46,7 @@ function Plate({ active, mobile = false }: PlateProps) {
               alt=""
               fill
               loading="eager"
-              sizes={imageSizes}
+              sizes="50vw"
               className="object-cover"
               style={{ objectPosition: item.focus ?? "center" }}
             />
@@ -91,7 +85,7 @@ function Plate({ active, mobile = false }: PlateProps) {
               alt={`Captura da interface de ${project.title}`}
               fill
               loading="eager"
-              sizes={imageSizes}
+              sizes="50vw"
               className="object-cover"
               style={{ objectPosition: project.focus ?? "center" }}
             />
@@ -154,6 +148,159 @@ function Plate({ active, mobile = false }: PlateProps) {
   )
 }
 
+function MobileCarousel() {
+  const reduce = useReducedMotion()
+  const trackRef = useRef<HTMLUListElement>(null)
+  const [active, setActive] = useState(0)
+
+  const updateActive = useCallback(() => {
+    const track = trackRef.current
+    if (!track) return
+    const start =
+      track.getBoundingClientRect().left +
+      (parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0)
+    let closest = 0
+    let min = Infinity
+    Array.from(track.children).forEach((child, index) => {
+      const distance = Math.abs(child.getBoundingClientRect().left - start)
+      if (distance < min) {
+        min = distance
+        closest = index
+      }
+    })
+    setActive(closest)
+  }, [])
+
+  useEffect(() => {
+    const track = trackRef.current
+    if (!track) return
+    let frame = 0
+    const onScroll = () => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(updateActive)
+    }
+    track.addEventListener("scroll", onScroll, { passive: true })
+    window.addEventListener("resize", onScroll)
+    return () => {
+      cancelAnimationFrame(frame)
+      track.removeEventListener("scroll", onScroll)
+      window.removeEventListener("resize", onScroll)
+    }
+  }, [updateActive])
+
+  const goTo = (index: number) => {
+    const track = trackRef.current
+    const slide = track?.children[index] as HTMLElement | undefined
+    if (!track || !slide) return
+    const padding =
+      parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0
+    const left =
+      track.scrollLeft +
+      slide.getBoundingClientRect().left -
+      track.getBoundingClientRect().left -
+      padding
+    track.scrollTo({
+      left,
+      behavior: reduce ? "auto" : "smooth",
+    })
+  }
+
+  return (
+    <div>
+      <ul
+        ref={trackRef}
+        aria-label="Ferramentas por projeto"
+        aria-roledescription="carrossel"
+        tabIndex={0}
+        className="no-scrollbar relative -mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-px-6 px-6 pb-1"
+      >
+        {projects.map((project, index) => (
+          <li
+            key={project.id}
+            aria-roledescription="slide"
+            aria-label={`${index + 1} de ${projects.length}: ${project.title}`}
+            className="w-[80vw] max-w-[420px] shrink-0 snap-start"
+          >
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-surface">
+              <Image
+                src={project.screenshot}
+                alt={`Captura da interface de ${project.title}`}
+                fill
+                loading={index === 0 ? "eager" : "lazy"}
+                sizes="80vw"
+                className="object-cover"
+                style={{ objectPosition: project.focus ?? "center" }}
+              />
+            </div>
+
+            <div className="mt-3">
+              <div className="flex items-baseline justify-between gap-4 text-small">
+                <h3 className="text-ink">{project.title}</h3>
+                <span className="shrink-0 text-muted">{project.kind}</span>
+              </div>
+              <p className="mt-2 max-w-[46ch] text-small text-ink">
+                {project.description}
+              </p>
+
+              <ul
+                aria-label={`Ferramentas de ${project.title}`}
+                className="mt-3 flex flex-wrap gap-1.5"
+              >
+                {project.tags.map((tag) => (
+                  <li
+                    key={tag}
+                    className="rounded-full border border-ink/15 px-2.5 py-1 text-[0.8125rem] leading-none text-muted"
+                  >
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+
+              {project.url && (
+                <a
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group/link mt-3 inline-flex items-center gap-1 text-small text-ink underline decoration-ink/40 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+                >
+                  Abrir {project.title}
+                  <ArrowUpRight
+                    size={14}
+                    aria-hidden="true"
+                    className="transition-transform duration-300 ease-out group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+                  />
+                </a>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <div className="mt-5 flex justify-center">
+        {projects.map((project, index) => {
+          const isActive = index === active
+          return (
+            <button
+              key={project.id}
+              type="button"
+              onClick={() => goTo(index)}
+              aria-label={`Ir para ${project.title}`}
+              aria-current={isActive ? "true" : undefined}
+              className="flex h-10 w-9 items-center justify-center"
+            >
+              <span
+                className={`block h-1.5 rounded-full transition-[width,background-color] duration-300 ease-out motion-reduce:transition-none ${
+                  isActive ? "w-5 bg-ink" : "w-1.5 bg-ink/30"
+                }`}
+              />
+            </button>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
 export default function Tools() {
   const [active, setActive] = useState(0)
   const reduce = useReducedMotion()
@@ -161,18 +308,20 @@ export default function Tools() {
   return (
     <section id="ferramentas" className="room-light px-6 py-24 md:py-40">
       <div className="mx-auto max-w-[1440px]">
-        <div className="grid grid-cols-12 gap-x-6 gap-y-8">
+        <div className="md:hidden">
           <MaskWords
             as="h2"
             text="Ferramentas"
-            className="col-span-12 text-head text-ink md:hidden"
+            className="text-head text-ink"
           />
+          <div className="mt-8">
+            <MobileCarousel />
+          </div>
+        </div>
 
+        <div className="hidden md:grid md:grid-cols-12 md:gap-x-6 md:gap-y-8">
           <div className="col-span-12 md:sticky md:top-[14vh] md:col-span-6 md:row-start-1 md:self-start">
-            <div className="md:hidden">
-              <Plate active={active} mobile />
-            </div>
-            <Reveal className="hidden md:block">
+            <Reveal>
               <Plate active={active} />
             </Reveal>
           </div>
@@ -181,9 +330,9 @@ export default function Tools() {
             <MaskWords
               as="h2"
               text="Ferramentas"
-              className="hidden text-head text-ink md:block"
+              className="text-head text-ink"
             />
-            <ul className="grid grid-cols-1 md:mt-10 md:block">
+            <ul className="mt-10 block">
               {toolData.map((tool, index) => {
                 const isActive = index === active
                 return (
@@ -195,7 +344,7 @@ export default function Tools() {
                       onClick={() => setActive(index)}
                       aria-pressed={isActive}
                       whileTap={reduce ? undefined : { scale: 0.98 }}
-                      className="relative flex min-h-[52px] w-full items-baseline justify-between gap-3 py-3 pl-4 text-left md:min-h-[56px] md:py-3.5"
+                      className="relative flex min-h-[56px] w-full items-baseline justify-between gap-3 py-3.5 pl-4 text-left"
                     >
                       {isActive && (
                         <motion.span

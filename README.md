@@ -10,7 +10,7 @@ A página funciona como uma sala escura: capa em carvão com tipografia grande (
 
 - **Capa** — apresentação, retrato, fatos e ação principal.
 - **Trabalho** — cinco projetos com composições alternadas, capturas reais, tipo, stack e links.
-- **Ferramentas** — ao passar o mouse, focar ou tocar em uma tecnologia, a placa troca pelo primeiro projeto publicado que a utiliza.
+- **Ferramentas** — no desktop, ao passar o mouse, focar ou tocar em uma tecnologia, a placa troca pelo primeiro projeto publicado que a utiliza; no celular, um carrossel por projeto (com as stacks em cada slide) substitui o filtro.
 - **Processo** — interface, estado, banco e deploy.
 - **Contato** — formulário que abre o e-mail com a mensagem pronta, além de e-mail com cópia em um clique e links diretos.
 
