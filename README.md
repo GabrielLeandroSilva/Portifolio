@@ -1,5 +1,7 @@
 # Portfólio — Gabriel Leandro
 
+[![CI](https://github.com/GabrielLeandroSilva/Portifolio/actions/workflows/ci.yml/badge.svg)](https://github.com/GabrielLeandroSilva/Portifolio/actions/workflows/ci.yml)
+
 Portfólio pessoal de Gabriel Leandro, desenvolvedor front-end e analista de sistemas. Reúne sete projetos — de uma extensão para VS Code a um app Android offline — com cases que mostram decisão técnica e resultado, uma leitura interativa das ferramentas usadas neles, o processo de trabalho e os canais de contato.
 
 🔗 https://portifolio-next-js-five.vercel.app/
@@ -80,9 +82,12 @@ Acesse http://localhost:3000.
 
 ```bash
 npm run lint    # ESLint
+npm test        # Vitest (integridade dos dados dos projetos)
 npm run build   # build de produção
 npm run start   # servir o build
 ```
+
+O workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) roda lint, testes e build em cada push/PR para `main` (Node 22).
 
 ## Editando projetos
 
