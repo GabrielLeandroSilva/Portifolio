@@ -93,8 +93,6 @@ export default function Contact() {
           </Reveal>
           <Reveal delay={0.07}>
             <form
-              action={`mailto:${contact.email}`}
-              method="get"
               onSubmit={handleSubmit}
               className="mt-8 max-w-[560px]"
             >
