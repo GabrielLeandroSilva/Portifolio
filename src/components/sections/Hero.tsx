@@ -8,7 +8,7 @@ import CoverNav from "../layout/CoverNav"
 
 const facts = [
   { label: "Função", value: "Front-end e sistemas" },
-  { label: "Projetos", value: "7 no portfólio" },
+  { label: "Projetos", value: "8 no portfólio" },
   { label: "Base", value: "Brasil" },
 ]
 

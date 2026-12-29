@@ -18,9 +18,9 @@ export default function Work() {
             className="col-span-12 md:col-span-6 md:col-start-7"
           >
             <p className="max-w-[46ch] text-lead text-ink">
-              Jurídico, recrutamento, rotina, mercado, leitura, agendamento e
-              ferramentas de desenvolvimento: sete contextos, uma mesma
-              disciplina de interface.
+              Jurídico, recrutamento, rotina, mercado, leitura, agendamento,
+              desenvolvimento e CI: oito contextos, uma mesma disciplina de
+              interface.
             </p>
           </Reveal>
         </div>

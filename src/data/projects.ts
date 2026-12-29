@@ -49,6 +49,26 @@ export const projects: Project[] = [
         ],
     },
     {
+        id: 8,
+        title: "DevMock Action",
+        description:
+            "GitHub Action que valida a API real contra o contrato no CI: tabela por endpoint no Job Summary e job vermelho em breaking changes.",
+        tags: ["GitHub Actions", "TypeScript", "OpenAPI", "Node.js", "CI"],
+        repo: "https://github.com/GabrielLeandroSilva/devmock-action",
+        screenshot: "/work/devmock-action.webp",
+        focus: "50% 50%",
+        kind: "GitHub Action de CI",
+        status: "v0.1.0",
+        layout: "split-left",
+        ratio: "16/10",
+        case: [
+            "Reaproveita a validação do core do DevMock (validateLive/compare) num bundle esbuild com o core vendorizado — regra única, nada reimplementado.",
+            "Action JS em Node 24 com inputs/outputs, relatório Markdown e Job Summary por endpoint; sem token ou segredo, só GET na API informada.",
+            "fail-on breaking (default), warning ou never; erro de rede/HTTP conta como breaking e Schema sem rota kind: list é pulado.",
+            "Resultado: v0.1.0 com 6 jobs verdes no CI (compatível, breaking, warning e OpenAPI avulso) — uses: GabrielLeandroSilva/devmock-action@v1.",
+        ],
+    },
+    {
         id: 2,
         title: "ConsultaSim",
         description:
