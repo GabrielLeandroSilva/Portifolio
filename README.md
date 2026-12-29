@@ -1,6 +1,6 @@
 # Portfólio — Gabriel Leandro
 
-Portfólio pessoal de Gabriel Leandro, desenvolvedor front-end e analista de sistemas. Reúne cinco projetos no ar, uma leitura interativa das ferramentas usadas neles, o processo de trabalho e os canais de contato.
+Portfólio pessoal de Gabriel Leandro, desenvolvedor front-end e analista de sistemas. Reúne sete projetos — de uma extensão para VS Code a um app Android offline — com cases que mostram decisão técnica e resultado, uma leitura interativa das ferramentas usadas neles, o processo de trabalho e os canais de contato.
 
 🔗 https://portifolio-next-js-five.vercel.app/
 
@@ -9,7 +9,7 @@ Portfólio pessoal de Gabriel Leandro, desenvolvedor front-end e analista de sis
 A página funciona como duas salas: a sala base (capa, projetos, processo, contato e rodapé) e a pausa da seção de ferramentas. Cada sala tem paleta própria em tema claro e escuro — no escuro, a base é carvão e ferramentas fica em oliva profundo; no claro, a base fica em papel e ferramentas em verde-sálvia. O alternador do cabeçalho troca a página inteira de paleta, com tipografia grande (Imbue) e projetos como peças iluminadas.
 
 - **Capa** — apresentação, retrato, fatos e ação principal.
-- **Trabalho** — cinco projetos com composições alternadas, capturas reais, tipo, stack e links.
+- **Trabalho** — sete projetos com composições alternadas, capturas reais, cases (decisão → resultado), tipo, stack e links para demo, Marketplace e código.
 - **Ferramentas** — no desktop, ao passar o mouse, focar ou tocar em uma tecnologia, a placa troca pelo primeiro projeto publicado que a utiliza; no celular, um carrossel por projeto (com as stacks em cada slide) substitui o filtro.
 - **Processo** — interface, estado, banco e deploy.
 - **Contato** — formulário que abre o e-mail com a mensagem pronta, além de e-mail com cópia em um clique e links diretos.
@@ -88,12 +88,12 @@ npm run start   # servir o build
 
 Os projetos ficam em `src/data/projects.ts`. Cada item aceita:
 
-- `title`, `description`, `tags`, `url`, `repo`, `screenshot`, `focus`
+- `title`, `description`, `tags`, `url`, `urlLabel` (texto do link principal, padrão "Abrir"), `repo`, `screenshot`, `focus`
+- `case` (opcional): lista de bullets curtas ligando decisão técnica a resultado, exibidas abaixo da descrição
 - `kind` (tipo), `status`, `layout` (`wide`, `split-right`, `split-right-tall`, `split-left`) e `ratio` (`16/10`, `4/3`, `3/2`, `16/9`, `4/5`)
-- `urlLabel` (texto do link principal, padrão "Abrir")
 - `year` e `role` (opcionais; aparecem na ficha quando preenchidos)
 
-As capturas ficam em `public/work/` e o retrato em `public/profile.webp`.
+As capturas ficam em `public/work/` e o retrato em `public/profile.webp`. A imagem de compartilhamento é `public/og.png` (1200×630), usada em Open Graph e Twitter Card.
 
 ## Contato
 

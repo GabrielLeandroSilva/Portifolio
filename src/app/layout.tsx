@@ -18,19 +18,42 @@ const albert = localFont({
   display: "swap",
 });
 
+const siteUrl = "https://portifolio-next-js-five.vercel.app";
+
 export const metadata: Metadata = {
-    title: "Gabriel Leandro, front-end e sistemas",
+  metadataBase: new URL(siteUrl),
+  title: "Gabriel Leandro, front-end e sistemas",
   description:
-    "Portfólio de Gabriel Leandro, desenvolvedor front-end e analista de sistemas. Cinco projetos, com interface, código e links no ar.",
+    "Portfólio de Gabriel Leandro, desenvolvedor front-end e analista de sistemas. Sete projetos com cases de decisão técnica e resultado, código e links.",
+  alternates: {
+    canonical: "/",
+  },
   icons: {
     icon: "/favicon.ico",
   },
   openGraph: {
-  title: "Gabriel Leandro, front-end e sistemas",
+    title: "Gabriel Leandro, front-end e sistemas",
     description:
-      "Cinco projetos, de um escritório de advocacia a uma extensão para VS Code.",
+      "Sete projetos, de uma extensão para VS Code a um app Android offline — com cases que mostram decisão técnica e resultado.",
+    url: "/",
+    siteName: "Gabriel Leandro",
     locale: "pt_BR",
     type: "website",
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: "Gabriel Leandro — front-end e sistemas",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Gabriel Leandro, front-end e sistemas",
+    description:
+      "Sete projetos, de uma extensão para VS Code a um app Android offline.",
+    images: ["/og.png"],
   },
 };
 

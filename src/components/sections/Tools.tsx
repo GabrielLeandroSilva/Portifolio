@@ -13,11 +13,15 @@ const tools = [
   "TypeScript",
   "React",
   "Next.js",
+  "React Native",
+  "Expo",
+  "SvelteKit",
+  "Hono",
   "Tailwind CSS",
-  "JavaScript",
   "PWA",
-  "VS Code",
+  "SQLite",
   "Node.js",
+  "VS Code",
   "OpenAPI",
 ]
 

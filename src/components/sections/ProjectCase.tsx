@@ -97,7 +97,7 @@ function Meta({ project }: { project: Project }) {
               rel="noopener noreferrer"
               className="group/link inline-flex items-center gap-1 text-ink underline decoration-ink/40 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
             >
-              GitHub
+              Ver código
               <ArrowUpRight
                 size={14}
                 aria-hidden="true"
@@ -108,6 +108,24 @@ function Meta({ project }: { project: Project }) {
         </div>
       )}
     </div>
+  )
+}
+
+function CasePoints({ project }: { project: Project }) {
+  if (!project.case?.length) return null
+
+  return (
+    <ul className="mt-4 flex max-w-[52ch] flex-col gap-1.5 text-small text-muted">
+      {project.case.map((point) => (
+        <li key={point} className="flex gap-2.5">
+          <span
+            aria-hidden="true"
+            className="mt-[0.55em] h-1 w-1 shrink-0 rounded-full bg-accent"
+          />
+          <span>{point}</span>
+        </li>
+      ))}
+    </ul>
   )
 }
 
@@ -188,6 +206,7 @@ export default function ProjectCase({ project }: { project: Project }) {
             <p className="max-w-[48ch] text-body text-ink">
               {project.description}
             </p>
+            <CasePoints project={project} />
           </Reveal>
           <Reveal
             delay={0.08}
@@ -212,6 +231,9 @@ export default function ProjectCase({ project }: { project: Project }) {
           <p className="max-w-[44ch] text-body text-ink">
             {project.description}
           </p>
+        </Reveal>
+        <Reveal delay={0.06}>
+          <CasePoints project={project} />
         </Reveal>
         <Reveal delay={0.08}>
           <Meta project={project} />
