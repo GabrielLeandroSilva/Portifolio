@@ -1,35 +1,31 @@
 "use client"
 
-import { ArrowUpRight } from "lucide-react"
+import { ArrowUpRight, BookOpen, List } from "lucide-react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import Image from "next/image"
-import { useCallback, useEffect, useRef, useState } from "react"
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react"
 import { projects } from "@/src/data/projects"
+import { toolData } from "@/src/data/tools"
 import { EASE_OUT, SPRING_SOFT } from "@/src/lib/motion"
 import MaskWords from "../ui/MaskWords"
 import Reveal from "../ui/Reveal"
+import CatalogBook from "./CatalogBook"
 
-const tools = [
-  "TypeScript",
-  "React",
-  "Next.js",
-  "React Native",
-  "Expo",
-  "SvelteKit",
-  "Hono",
-  "Tailwind CSS",
-  "PWA",
-  "SQLite",
-  "Node.js",
-  "VS Code",
-  "OpenAPI",
-]
+const DESKTOP_QUERY = "(min-width: 1024px)"
 
-const toolData = tools.map((name) => {
-  const using = projects.filter((project) => project.tags.includes(name))
-  const published = using.find((project) => project.url) ?? using[0]
-  return { name, count: using.length, project: published }
-})
+const subscribeDesktop = (onChange: () => void) => {
+  const query = window.matchMedia(DESKTOP_QUERY)
+  query.addEventListener("change", onChange)
+  return () => query.removeEventListener("change", onChange)
+}
+const getDesktopSnapshot = () => window.matchMedia(DESKTOP_QUERY).matches
+const getServerDesktopSnapshot = () => false
 
 function Plate({ active }: { active: number }) {
   const reduce = useReducedMotion()
@@ -308,11 +304,24 @@ function MobileCarousel() {
 export default function Tools() {
   const [active, setActive] = useState(0)
   const reduce = useReducedMotion()
+  const isDesktop = useSyncExternalStore(
+    subscribeDesktop,
+    getDesktopSnapshot,
+    getServerDesktopSnapshot
+  )
+  const [mode, setMode] = useState<"book" | "list">("book")
+  const [bookPage, setBookPage] = useState(0)
+  const showBook = isDesktop && mode === "book"
+
+  const modeButton = (isActive: boolean) =>
+    `inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 text-small transition-colors ${
+      isActive ? "bg-ink text-bg" : "text-muted hover:text-ink"
+    }`
 
   return (
     <section id="ferramentas" className="room px-6 py-24 md:py-40">
       <div className="mx-auto max-w-[1440px]">
-        <div className="md:hidden">
+        <div className="lg:hidden">
           <MaskWords
             as="h2"
             text="Ferramentas"
@@ -323,56 +332,103 @@ export default function Tools() {
           </div>
         </div>
 
-        <div className="hidden md:grid md:grid-cols-12 md:gap-x-6 md:gap-y-8">
-          <div className="col-span-12 md:sticky md:top-[14vh] md:col-span-6 md:row-start-1 md:self-start">
-            <Reveal>
-              <Plate active={active} />
+        <div className="hidden grid-cols-12 items-end gap-x-6 gap-y-6 lg:grid">
+          <MaskWords
+            as="h2"
+            text="Ferramentas"
+            className="col-span-5 text-head text-ink"
+          />
+          <div className="col-span-6 col-start-7 flex flex-col items-end gap-5">
+            <Reveal delay={0.04}>
+              <p className="max-w-[48ch] text-lead text-ink">
+                Ferramentas e projetos em produção: folheie o catálogo por
+                projeto ou consulte a lista por stack.
+              </p>
             </Reveal>
+            <div
+              role="group"
+              aria-label="Modo de exibição das ferramentas"
+              className="inline-flex items-center gap-1 rounded-full border border-ink/15 p-1"
+            >
+              <button
+                type="button"
+                onClick={() => setMode("book")}
+                aria-pressed={mode === "book"}
+                className={modeButton(mode === "book")}
+              >
+                <BookOpen size={14} aria-hidden="true" />
+                Livro
+              </button>
+              <button
+                type="button"
+                onClick={() => setMode("list")}
+                aria-pressed={mode === "list"}
+                className={modeButton(mode === "list")}
+              >
+                <List size={14} aria-hidden="true" />
+                Lista
+              </button>
+            </div>
           </div>
+        </div>
 
-          <div className="col-span-12 md:col-span-5 md:col-start-8 md:row-start-1">
-            <MaskWords
-              as="h2"
-              text="Ferramentas"
-              className="text-head text-ink"
+        <div className="mt-14 hidden lg:mt-16 lg:block">
+          {showBook ? (
+            <CatalogBook
+              projects={projects}
+              initialPage={bookPage}
+              onPageChange={setBookPage}
+              onUnavailable={() => setMode("list")}
             />
-            <ul className="mt-10 block">
-              {toolData.map((tool, index) => {
-                const isActive = index === active
-                return (
-                  <li key={tool.name}>
-                    <motion.button
-                      type="button"
-                      onMouseEnter={() => setActive(index)}
-                      onFocus={() => setActive(index)}
-                      onClick={() => setActive(index)}
-                      aria-pressed={isActive}
-                      whileTap={reduce ? undefined : { scale: 0.98 }}
-                      className="relative flex min-h-[56px] w-full items-baseline justify-between gap-3 py-3.5 pl-4 text-left"
-                    >
-                      {isActive && (
-                        <motion.span
-                          layoutId="tool-marker"
-                          className="absolute top-1/2 left-0 -mt-[3px] h-1.5 w-1.5 bg-accent"
-                          transition={SPRING_SOFT}
-                        />
-                      )}
-                      <span
-                        className={`font-display text-[1.5rem] leading-none uppercase transition-colors duration-300 ${
-                          isActive ? "text-ink" : "text-muted"
-                        }`}
-                      >
-                        {tool.name}
-                      </span>
-                      <span className="shrink-0 text-small text-muted">
-                        {tool.count} {tool.count === 1 ? "projeto" : "projetos"}
-                      </span>
-                    </motion.button>
-                  </li>
-                )
-              })}
-            </ul>
-          </div>
+          ) : (
+            <div className="grid grid-cols-12 gap-x-6 gap-y-8">
+              <div className="sticky top-[14vh] col-span-6 row-start-1 self-start">
+                <Reveal>
+                  <Plate active={active} />
+                </Reveal>
+              </div>
+
+              <div className="col-span-5 col-start-8 row-start-1">
+                <ul className="block">
+                  {toolData.map((tool, index) => {
+                    const isActive = index === active
+                    return (
+                      <li key={tool.name}>
+                        <motion.button
+                          type="button"
+                          onMouseEnter={() => setActive(index)}
+                          onFocus={() => setActive(index)}
+                          onClick={() => setActive(index)}
+                          aria-pressed={isActive}
+                          whileTap={reduce ? undefined : { scale: 0.98 }}
+                          className="relative flex min-h-[56px] w-full items-baseline justify-between gap-3 py-3.5 pl-4 text-left"
+                        >
+                          {isActive && (
+                            <motion.span
+                              layoutId="tool-marker"
+                              className="absolute top-1/2 left-0 -mt-[3px] h-1.5 w-1.5 bg-accent"
+                              transition={SPRING_SOFT}
+                            />
+                          )}
+                          <span
+                            className={`font-display text-[1.5rem] leading-none uppercase transition-colors duration-300 ${
+                              isActive ? "text-ink" : "text-muted"
+                            }`}
+                          >
+                            {tool.name}
+                          </span>
+                          <span className="shrink-0 text-small text-muted">
+                            {tool.count}{" "}
+                            {tool.count === 1 ? "projeto" : "projetos"}
+                          </span>
+                        </motion.button>
+                      </li>
+                    )
+                  })}
+                </ul>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </section>

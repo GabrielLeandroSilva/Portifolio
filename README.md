@@ -12,7 +12,7 @@ A página funciona como duas salas: a sala base (capa, projetos, processo, conta
 
 - **Capa** — apresentação, retrato, fatos e ação principal.
 - **Trabalho** — oito projetos com composições alternadas, capturas reais, cases (decisão → resultado), tipo, stack e links para demo, Marketplace e código.
-- **Ferramentas** — no desktop, ao passar o mouse, focar ou tocar em uma tecnologia, a placa troca pelo primeiro projeto publicado que a utiliza; no celular, um carrossel por projeto (com as stacks em cada slide) substitui o filtro.
+- **Ferramentas** — no desktop, um catálogo em livro (capa, abertura, índice das 13 ferramentas, um spread por projeto com a stack em destaque e contracapa) com alternância Livro / Lista; em Lista, ao passar o mouse, focar ou tocar em uma tecnologia, a placa troca pelo primeiro projeto publicado que a utiliza. No celular, um carrossel por projeto (com as stacks em cada slide) substitui o livro.
 - **Processo** — interface, estado, banco e deploy.
 - **Contato** — formulário que abre o e-mail com a mensagem pronta, além de e-mail com cópia em um clique e links diretos.
 
@@ -22,6 +22,7 @@ A página funciona como duas salas: a sala base (capa, projetos, processo, conta
 - TypeScript
 - Tailwind CSS 4
 - Motion (`motion/react`) para animações
+- page-flip (StPageFlip) no catálogo em livro da seção de ferramentas
 - next-themes (tema claro/escuro)
 - Headless UI (diálogo do menu mobile)
 - Lucide React (ícones)
