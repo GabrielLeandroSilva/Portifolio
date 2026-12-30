@@ -122,11 +122,11 @@ export const projects: Project[] = [
         urlLabel: "Abrir demo",
         repo: "https://github.com/GabrielLeandroSilva/Anota-Sim",
         screenshot: "/work/anotasim.webp",
-        focus: "50% 30%",
+        focus: "50% 50%",
         kind: "PWA de tarefas",
         status: "No ar",
         layout: "split-right",
-        ratio: "3/2",
+        ratio: "16/10",
         case: [
             "Persistência 100% local (localStorage) + service worker: as tarefas continuam disponíveis offline.",
             "Tarefas agrupadas por data, com badge Hoje e contador em cada aba.",
