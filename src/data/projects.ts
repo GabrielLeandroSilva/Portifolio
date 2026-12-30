@@ -40,7 +40,7 @@ export const projects: Project[] = [
         kind: "Extensão VS Code + CLI",
         status: "Marketplace · v1.5.0",
         layout: "wide",
-        ratio: "16/9",
+        ratio: "16/10",
         case: [
             "Um schema JSON alimenta mock, docs, OpenAPI e tipos TS — o contrato vira fonte única, sem duplicar definição.",
             "Cenários de erro por endpoint ou por chamada (?scenario= ou X-Mock-Scenario) testam 403, 500 e timeout sem reiniciar.",
@@ -148,7 +148,7 @@ export const projects: Project[] = [
         kind: "Ferramenta de IA",
         status: "No ar",
         layout: "split-left",
-        ratio: "4/3",
+        ratio: "16/10",
         case: [
             "Rotas proxy no Next.js escondem a API de IA e permitem subir vários PDFs junto com o prompt.",
             "Resposta exibida em tempo real e página de logs com hora, método, rota e status por cor.",
