@@ -3,10 +3,11 @@ import { describe, expect, it } from "vitest";
 import { contact, projects } from "../src/data/projects";
 
 describe("dados do portfólio", () => {
-  it("lista os 8 projetos na ordem de destaque", () => {
+  it("lista os 9 projetos na ordem de destaque", () => {
     expect(projects.map((project) => project.title)).toEqual([
       "DevMock",
       "DevMock Action",
+      "pwa-doctor",
       "ConsultaSim",
       "AnotaSim",
       "Resume AI",

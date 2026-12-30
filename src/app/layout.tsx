@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "Gabriel Leandro, front-end e sistemas",
   description:
-    "Portfólio de Gabriel Leandro, desenvolvedor front-end e analista de sistemas. Oito projetos com cases de decisão técnica e resultado, código e links.",
+    "Portfólio de Gabriel Leandro, desenvolvedor front-end e analista de sistemas. Nove projetos com cases de decisão técnica e resultado, código e links.",
   alternates: {
     canonical: "/",
   },
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Gabriel Leandro, front-end e sistemas",
     description:
-      "Oito projetos, de uma extensão para VS Code a uma GitHub Action e um app Android offline — com cases que mostram decisão técnica e resultado.",
+      "Nove projetos, de uma extensão para VS Code a uma GitHub Action, uma CLI de PWA e um app Android offline — com cases que mostram decisão técnica e resultado.",
     url: "/",
     siteName: "Gabriel Leandro",
     locale: "pt_BR",
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Gabriel Leandro, front-end e sistemas",
     description:
-      "Oito projetos, de uma extensão para VS Code a uma GitHub Action e um app Android offline.",
+      "Nove projetos, de uma extensão para VS Code a uma GitHub Action, uma CLI de PWA e um app Android offline.",
     images: ["/og.png"],
   },
 };

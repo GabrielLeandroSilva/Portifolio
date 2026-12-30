@@ -19,8 +19,8 @@ export default function Work() {
           >
             <p className="max-w-[46ch] text-lead text-ink">
               Jurídico, recrutamento, rotina, mercado, leitura, agendamento,
-              desenvolvimento e CI: oito contextos, uma mesma disciplina de
-              interface.
+              desenvolvimento, CI e qualidade de PWA: nove contextos, uma mesma
+              disciplina de interface.
             </p>
           </Reveal>
         </div>

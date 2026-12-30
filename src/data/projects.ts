@@ -69,6 +69,28 @@ export const projects: Project[] = [
         ],
     },
     {
+        id: 9,
+        title: "pwa-doctor",
+        description:
+            "CLI que audita um PWA publicado ou um build estático: 24 regras de manifest, service worker, ícones e instalação — com correção sugerida e JSON para CI.",
+        tags: ["TypeScript", "Node.js", "PWA", "CLI", "CI"],
+        url: "https://www.npmjs.com/package/pwa-doctor",
+        urlLabel: "npm",
+        repo: "https://github.com/GabrielLeandroSilva/pwa-doctor",
+        screenshot: "/work/pwa-doctor.webp",
+        focus: "50% 50%",
+        kind: "CLI de auditoria de PWA",
+        status: "v0.1.0 · npm",
+        layout: "split-right",
+        ratio: "16/10",
+        case: [
+            "24 regras em 3 grupos (manifest, instalação e service worker), cada uma com severidade, por que importa e como corrigir — docs geradas do registro de regras.",
+            "Audita URL publicada (fetch como o navegador: status, MIME de JS e HTML no /sw.js) ou pasta de build (out/, dist/, build()), com --json, --fail-on error|warning e exit codes 0/1/2.",
+            "Zero dependências de runtime (Node 20+), bundle esbuild de ~51 KB e 63 testes em Vitest; o CI valida bundle e docs commitados.",
+            "Resultado: v0.1.0 no npm (npx pwa-doctor) e no GitHub; a 1ª auditoria no ConsultaSim achou o /sw.js bloqueado pelo middleware e virou o PR #1 (corrigido, reauditado com 0 erros).",
+        ],
+    },
+    {
         id: 2,
         title: "ConsultaSim",
         description:
@@ -81,7 +103,7 @@ export const projects: Project[] = [
         focus: "50% 50%",
         kind: "PWA financeiro",
         status: "No ar",
-        layout: "split-right",
+        layout: "split-left",
         ratio: "16/10",
         case: [
             "Total e subtotais recalculados a cada item com optimistic update: a interface responde na hora e sincroniza em segundo plano.",
@@ -103,7 +125,7 @@ export const projects: Project[] = [
         focus: "50% 30%",
         kind: "PWA de tarefas",
         status: "No ar",
-        layout: "split-left",
+        layout: "split-right",
         ratio: "3/2",
         case: [
             "Persistência 100% local (localStorage) + service worker: as tarefas continuam disponíveis offline.",
@@ -125,7 +147,7 @@ export const projects: Project[] = [
         focus: "50% 50%",
         kind: "Ferramenta de IA",
         status: "No ar",
-        layout: "split-right-tall",
+        layout: "split-left",
         ratio: "4/3",
         case: [
             "Rotas proxy no Next.js escondem a API de IA e permitem subir vários PDFs junto com o prompt.",
@@ -145,7 +167,7 @@ export const projects: Project[] = [
         focus: "50% 50%",
         kind: "App Android",
         status: "APK local",
-        layout: "split-left",
+        layout: "split-right",
         ratio: "16/10",
         case: [
             "Dados 100% locais em SQLite (expo-sqlite), sem login nem servidor; o repositório espelha uma API REST (CRUD + estatísticas).",
@@ -165,7 +187,7 @@ export const projects: Project[] = [
         focus: "50% 50%",
         kind: "Agendamento online",
         status: "Em desenvolvimento",
-        layout: "split-right",
+        layout: "split-left",
         ratio: "16/10",
         case: [
             "SvelteKit no front e Hono no Cloudflare Workers na API, com tipos compartilhados em packages/types.",

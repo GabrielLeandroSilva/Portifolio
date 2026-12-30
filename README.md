@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/GabrielLeandroSilva/Portifolio/actions/workflows/ci.yml/badge.svg)](https://github.com/GabrielLeandroSilva/Portifolio/actions/workflows/ci.yml)
 
-Portfólio pessoal de Gabriel Leandro, desenvolvedor front-end e analista de sistemas. Reúne oito projetos — de uma extensão para VS Code a uma GitHub Action e um app Android offline — com cases que mostram decisão técnica e resultado, uma leitura interativa das ferramentas usadas neles, o processo de trabalho e os canais de contato.
+Portfólio pessoal de Gabriel Leandro, desenvolvedor front-end e analista de sistemas. Reúne nove projetos — de uma extensão para VS Code a uma GitHub Action, uma CLI de PWA e um app Android offline — com cases que mostram decisão técnica e resultado, uma leitura interativa das ferramentas usadas neles, o processo de trabalho e os canais de contato.
 
 🔗 https://portifolio-next-js-five.vercel.app/
 
@@ -11,7 +11,7 @@ Portfólio pessoal de Gabriel Leandro, desenvolvedor front-end e analista de sis
 A página funciona como duas salas: a sala base (capa, projetos, processo, contato e rodapé) e a pausa da seção de ferramentas. Cada sala tem paleta própria em tema claro e escuro — no escuro, a base é carvão e ferramentas fica em oliva profundo; no claro, a base fica em papel e ferramentas em verde-sálvia. O alternador do cabeçalho troca a página inteira de paleta, com tipografia grande (Imbue) e projetos como peças iluminadas.
 
 - **Capa** — apresentação, retrato, fatos e ação principal.
-- **Trabalho** — oito projetos com composições alternadas, capturas reais, cases (decisão → resultado), tipo, stack e links para demo, Marketplace e código.
+- **Trabalho** — nove projetos com composições alternadas, capturas reais, cases (decisão → resultado), tipo, stack e links para demo, npm, Marketplace e código.
 - **Ferramentas** — no desktop, um catálogo em livro (capa, abertura, índice das 13 ferramentas, um spread por projeto com a stack em destaque e contracapa) com alternância Livro / Lista; em Lista, ao passar o mouse, focar ou tocar em uma tecnologia, a placa troca pelo primeiro projeto publicado que a utiliza. No celular, um carrossel por projeto (com as stacks em cada slide) substitui o livro.
 - **Processo** — interface, estado, banco e deploy.
 - **Contato** — formulário que abre o e-mail com a mensagem pronta, além de e-mail com cópia em um clique e links diretos.
